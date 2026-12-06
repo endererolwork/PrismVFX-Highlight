@@ -19,7 +19,7 @@ One component, `PrismHighlight`, with these effects:
 - **Inner glow**: a fresnel rim.
 - **Overlay**: a color or texture on top of the surface, with UV, triplanar or screen mapping.
 - **Hologram** with scanlines, a sweeping band, flicker and a bit of glitch. It can sit on top of the object or replace its materials. Replace is handy for "put the part here" ghost previews.
-- **Target**: a rotating reticle, either facing the camera or lying on the ground.
+- **Target**: a rotating reticle, either facing the camera or lying on the ground. Turn it on or off at runtime with `targetVisible`, `SetTargetVisible(bool)` or `ToggleTarget()`.
 - **See-through**: shows the object when it's behind a wall.
 - **Focus**: dims, desaturates and blurs everything else, so the trainee looks where you want. It's one fullscreen pass that only runs while a focused object is highlighted.
 - **Hit flash**: `HitFX()`, `Select()` and `Error()`.

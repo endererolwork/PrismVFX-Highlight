@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-06)
+
+- **Target toggle.** `targetVisible`, `SetTargetVisible(bool)` and `ToggleTarget()` show or hide the rotating reticle at runtime without touching the rest of the highlight. Turning it on while highlighted replays the grow-in.
+
 ## 1.2.0 (2026-11-17)
 
 - **Focus.** While an object is highlighted, the rest of the scene gets dimmed, desaturated and blurred.

@@ -97,6 +97,27 @@ namespace PrismFX
 
         public void ToggleHighlight() => SetHighlighted(!_highlighted);
 
+        /// <summary>Shows or hides the rotating target reticle at runtime. Same as the Target checkbox.</summary>
+        public bool targetVisible
+        {
+            get => settings.target;
+            set => SetTargetVisible(value);
+        }
+
+        /// <summary>
+        /// Turns the target reticle on or off without touching the rest of the highlight.
+        /// Turning it on while highlighted replays the grow-in animation.
+        /// </summary>
+        public void SetTargetVisible(bool visible)
+        {
+            if (settings.target == visible) return;
+            settings.target = visible;
+            if (visible && _highlighted) _targetStart = Now;
+            Refresh();
+        }
+
+        public void ToggleTarget() => SetTargetVisible(!settings.target);
+
         public void HitFX() => TriggerHit(settings.hitColor, settings.hitDuration, settings.hitIntensity, settings.hitMode, settings.hitClip);
 
         public void HitFX(Color color, float duration = 0.25f, float intensity = 1f)

@@ -132,6 +132,26 @@ namespace PrismFX.Tests
             Assert.Greater(_h.WorldBounds.size.magnitude, 0.5f, "bounds should be computed while the target is visible");
         }
 
+        [UnityTest]
+        public IEnumerator Target_CanBeToggledAtRuntime()
+        {
+            _h.settings.targetTransitionDuration = 0.05f;
+            _h.settings.targetStayDuration = 0f;
+            _h.highlighted = true;
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(_h.targetVisible);
+
+            _h.SetTargetVisible(true);
+            Assert.IsTrue(_h.settings.target, "SetTargetVisible should drive the Target setting");
+            yield return new WaitForSeconds(0.15f);
+            Assert.IsTrue(_h.targetVisible);
+            Assert.AreEqual(1f, _h.CurrentFade, 1e-4f, "toggling the target must not affect the highlight");
+
+            _h.ToggleTarget();
+            Assert.IsFalse(_h.targetVisible);
+            Assert.IsTrue(_h.highlighted, "highlight stays on when the target is hidden");
+        }
+
         PrismProximitySource MakeTip(Vector3 pos)
         {
             var tip = new GameObject("Tip").AddComponent<PrismProximitySource>();
