@@ -107,6 +107,24 @@ namespace PrismFX.Tests
             }
         }
 
+        [Test]
+        public void Objective_IsSolidWithSlowSoftGlow_StripedKeepsOldLook()
+        {
+            var s = new PrismHighlightSettings();
+            s.ApplyPreset(PrismPreset.Objective);
+            Assert.AreEqual(PrismDashMode.Solid, s.outlineDashMode, "Objective outline should be a solid line");
+            Assert.IsFalse(s.glowDashed);
+            Assert.That(s.glowPulseSpeed, Is.LessThanOrEqualTo(0.6f), "slow breathing pulse");
+            Assert.That(!s.glowDithering || s.glowDitherStrength <= 0.2f, "glow should not look sandy");
+            Assert.IsTrue(s.target, "keeps the ground reticle");
+
+            s.ApplyPreset(PrismPreset.ObjectiveStriped);
+            Assert.AreEqual(PrismDashMode.LinearScreen, s.outlineDashMode);
+            Assert.AreEqual(1.2f, s.glowPulseSpeed, 1e-5f);
+            Assert.AreEqual(0.5f, s.glowDitherStrength, 1e-5f, "a preset resets dithering to the default");
+            Assert.AreEqual(s.outlineColor, s.targetColor, "same gold everywhere");
+        }
+
         // ------------------------------------------------------------------ component
         [Test]
         public void Component_FindsChildRenderers_AndRespectsNestedHighlights()

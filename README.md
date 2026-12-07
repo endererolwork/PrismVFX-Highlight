@@ -29,7 +29,7 @@ One component, `PrismHighlight`, with these effects:
 On top of that:
 
 - `PrismDashedLine`, a flowing dashed line between two objects (part → slot, object → label). It fades with the highlight.
-- Presets and profile assets, so many objects can share one look.
+- Presets and profile assets, so many objects can share one look. Presets: SciFiSelect, Danger, GhostHologram, SubtleHover, Objective (solid gold line, slow soft glow) and ObjectiveStriped (the striped Objective look from 1.2.1 and earlier).
 
 <!-- MEDIA: uncomment when the files are in Media~
 | | |

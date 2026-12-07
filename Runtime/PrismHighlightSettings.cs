@@ -16,7 +16,7 @@ namespace PrismFX
     public enum PrismSeeThroughMode { Never = 0, WhenHighlighted = 1, AlwaysWhenOccluded = 2 }
     public enum PrismHitMode { Flash = 0, Rim = 1, FlashAndRim = 2 }
     public enum PrismTrigger { Manual = 0, MouseHover = 1 }
-    public enum PrismPreset { SciFiSelect, Danger, GhostHologram, SubtleHover, Objective }
+    public enum PrismPreset { SciFiSelect, Danger, GhostHologram, SubtleHover, Objective, ObjectiveStriped }
     public enum PrismProximityDistance { Bounds = 0, Colliders = 1 }
 
     // Shared by PrismHighlight and PrismHighlightProfile, so keep it plain serializable data.
@@ -270,6 +270,8 @@ namespace PrismFX
             outlineDashMode = PrismDashMode.Solid; glowDashed = false; overlay = 0f; hologram = false;
             target = false; seeThroughMode = PrismSeeThroughMode.Never; outlineVisibility = PrismVisibility.Normal;
             glowVisibility = PrismVisibility.Normal; targetAlignToGround = false; widthMode = PrismWidthMode.Pixels;
+            glowDithering = true; glowDitherStrength = 0.5f;
+            var gold = new Color(1f, 0.82f, 0.15f, 1f);
 
             switch (preset)
             {
@@ -310,15 +312,29 @@ namespace PrismFX
                     break;
 
                 case PrismPreset.Objective:
-                    var gold = new Color(1f, 0.82f, 0.15f, 1f);
-                    outline = 1f; outlineColor = gold; outlineWidth = 2.5f;
+                    // Solid gold line and a soft glow that breathes slowly. Light dithering is enough
+                    // to hide banding on 8-bit targets without looking sandy.
+                    ApplyObjectiveBase();
+                    glow = 0.6f; glowColor = gold * 1.5f; glowWidth = 14f; glowPasses = 4; glowPulseSpeed = 0.5f; glowPulseAmount = 0.35f;
+                    glowDithering = true; glowDitherStrength = 0.15f;
+                    break;
+
+                case PrismPreset.ObjectiveStriped:
+                    // The Objective look up to 1.2.1: diagonal marching stripes and a faster, stronger pulse.
+                    ApplyObjectiveBase();
                     outlineDashMode = PrismDashMode.LinearScreen; dashCount = 40f; dashFill = 0.55f; dashSpeed = 0.8f; dashAngle = 45f;
                     glow = 0.9f; glowColor = gold * 1.5f; glowWidth = 10f; glowPasses = 4; glowPulseSpeed = 1.2f; glowPulseAmount = 0.5f;
-                    innerGlow = 0.4f; innerGlowColor = gold; innerGlowPower = 2.5f;
-                    target = true; targetColor = gold; targetAlignToGround = true; targetInitialScale = 3f; targetEndScale = 1.2f;
-                    seeThroughMode = PrismSeeThroughMode.AlwaysWhenOccluded; seeThroughColor = gold; seeThroughIntensity = 0.5f;
-                    hitColor = gold;
                     break;
+            }
+
+            // Shared by both Objective presets: gold outline, inner glow, ground reticle, see-through.
+            void ApplyObjectiveBase()
+            {
+                outline = 1f; outlineColor = gold; outlineWidth = 2.5f;
+                innerGlow = 0.4f; innerGlowColor = gold; innerGlowPower = 2.5f;
+                target = true; targetColor = gold; targetAlignToGround = true; targetInitialScale = 3f; targetEndScale = 1.2f;
+                seeThroughMode = PrismSeeThroughMode.AlwaysWhenOccluded; seeThroughColor = gold; seeThroughIntensity = 0.5f;
+                hitColor = gold;
             }
         }
     }

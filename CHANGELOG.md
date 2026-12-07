@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 (2026-12-07)
+
+- **Objective preset looks calmer.** It read as choppy: the outline marched in diagonal stripes and the glow pulsed fast with grainy dithering. Now the outline is a solid gold line (`outlineDashMode = Solid`), and the glow is wider and fainter (14 px at 0.6 instead of 10 px at 0.9), so it fades out instead of reading as a second line, and breathes slowly (0.5 Hz instead of 1.2 Hz, 35 % instead of 50 %), with light dithering (strength 0.15 instead of 0.5) that still hides banding on 8-bit targets.
+- **ObjectiveStriped preset.** The old Objective look (striped outline, faster pulse) is kept as its own preset. The new value is added at the end of `PrismPreset`, so saved enum values don't change.
+- Applying a preset now resets glow dithering to its default (on, 0.5), like the other look settings, so the next preset doesn't inherit Objective's lighter dither.
+
 ## 1.2.1 (2026-12-06)
 
 - **Target toggle.** `targetVisible`, `SetTargetVisible(bool)` and `ToggleTarget()` show or hide the rotating reticle at runtime without touching the rest of the highlight. Turning it on while highlighted replays the grow-in.
